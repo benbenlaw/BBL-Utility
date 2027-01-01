@@ -77,7 +77,7 @@ dependencies {
     //JEI
     implementation("mezz.jei:jei-${jei_mc_version}-neoforge:${jei_version}")
     //BBL Core
-    implementation(files("../BBLCore/build/libs/bblcore-26.4.1-12.6.12.jar"))
+    implementation("curse.maven:bblcore-1135181:${core_version}")
     //Casting
     //implementation("curse.maven:bbl-casting-1052163:8021681")
     //implementation("curse.maven:bbl-casting-tools-1501619:8084030")
