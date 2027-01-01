@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.block;
 
+import net.neoforged.neoforge.registries.DeferredHolder;
 import com.benbenlaw.utility.Utility;
 import com.benbenlaw.utility.block.entity.*;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -12,7 +13,7 @@ public class UtilityBlockEntities {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Utility.MOD_ID);
 
-    public static final Supplier<BlockEntityType<DryingTableBlockEntity>> DRYING_TABLE_BLOCK_ENTITY =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DryingTableBlockEntity>> DRYING_TABLE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("drying_table_block_entity", () ->
                     new BlockEntityType<>(DryingTableBlockEntity::new, UtilityBlocks.DRYING_TABLE.get()));
 
@@ -52,7 +53,7 @@ public class UtilityBlockEntities {
             BLOCK_ENTITIES.register("item_collector_block_entity", () ->
                     new BlockEntityType<>(ItemCollectorBlockEntity::new, UtilityBlocks.ITEM_COLLECTOR.get()));
 
-    public static final Supplier<BlockEntityType<SummoningBlockEntity>> SUMMONING_BLOCK_ENTITY =
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SummoningBlockEntity>> SUMMONING_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("summoning_block_entity", () ->
                     new BlockEntityType<>(SummoningBlockEntity::new, UtilityBlocks.SUMMONING_BLOCK.get()));
 

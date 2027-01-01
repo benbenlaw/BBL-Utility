@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/panda"
+        "recipes": "utility:summoning/panda"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

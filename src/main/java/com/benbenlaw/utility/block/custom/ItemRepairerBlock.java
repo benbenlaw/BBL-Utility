@@ -6,7 +6,6 @@ import com.benbenlaw.utility.block.entity.ItemRepairerBlockEntity;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -19,10 +18,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class ItemRepairerBlock extends SyncableBlock {
 
-    public static final MapCodec<ItemRepairerBlock> CODEC = simpleCodec(ItemRepairerBlock::new);
-
     public @NotNull MapCodec<ItemRepairerBlock> codec() {
-        return CODEC;
+        return MapCodec.unit(this);
     }
 
     public ItemRepairerBlock(Properties properties) {
@@ -34,7 +31,7 @@ public class ItemRepairerBlock extends SyncableBlock {
         if (!level.isClientSide()) {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity instanceof ItemRepairerBlockEntity entity1) {
-                player.openMenu(new SimpleMenuProvider(entity1, entity1.getDisplayName()), pos);
+                player.openMenu(entity1);
             } else {
                 throw new IllegalStateException("Our Container provider is missing!");
             }

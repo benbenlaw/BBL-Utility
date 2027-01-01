@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:drying_table/soaking/wet_sponge"
+        "recipes": "utility:drying_table/soaking/wet_sponge"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

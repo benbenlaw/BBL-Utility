@@ -1,12 +1,6 @@
 {
   "type": "utility:summoning",
-  "below_block": {
-    "Name": "minecraft:beehive",
-    "Properties": {
-      "facing": "north",
-      "honey_level": "0"
-    }
-  },
+  "below_block": "minecraft:beehive",
   "entity": "minecraft:bee",
   "input": {
     "count": 1,

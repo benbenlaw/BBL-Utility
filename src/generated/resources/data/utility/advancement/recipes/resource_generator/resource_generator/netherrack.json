@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:resource_generator/netherrack"
+        "recipes": "utility:resource_generator/netherrack"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

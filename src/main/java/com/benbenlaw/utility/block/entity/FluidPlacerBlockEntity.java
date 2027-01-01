@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.block.entity;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.benbenlaw.core.block.entity.SyncableBlockEntity;
 import com.benbenlaw.core.block.entity.handler.fluid.SyncableFluidHandler;
 import com.benbenlaw.utility.block.UtilityBlockEntities;
@@ -26,7 +27,6 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
@@ -88,7 +88,7 @@ public class FluidPlacerBlockEntity extends SyncableBlockEntity implements MenuP
                 if (progress >= maxProgress) {
 
                     Fluid fluid = fluidInventory.getResource(TANK_SLOT).getFluid();
-                    SoundEvent soundEvent = fluid.getFluidType().getSound(new FluidStack(fluid, 1000), SoundActions.BUCKET_EMPTY);
+                    SoundEvent soundEvent = fluid.getSound(SoundActions.BUCKET_EMPTY);
                     if (soundEvent == null)
                         soundEvent = SoundEvents.BUCKET_EMPTY;
                     level.playSound(null, worldPosition, soundEvent, SoundSource.BLOCKS, 0.4f, 1.0f);
@@ -117,7 +117,7 @@ public class FluidPlacerBlockEntity extends SyncableBlockEntity implements MenuP
     }
 
     public boolean onPlayerUse(Player player, InteractionHand hand) {
-        return FluidUtil.interactWithFluidHandler(player, hand, this.worldPosition, fluidInventory);
+        return FluidUtil.interactWithFluidHandler(player, hand, this.worldPosition, fluidInventory, null);
     }
 
     @Override
@@ -166,4 +166,8 @@ public class FluidPlacerBlockEntity extends SyncableBlockEntity implements MenuP
         }
     }
 
+    @Override
+    public void writeClientSideData(@NotNull AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
+    }
 }

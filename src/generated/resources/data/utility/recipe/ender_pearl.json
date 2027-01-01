@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "group": "utility",
   "ingredients": [
     "utility:ender_pearl_fragment",

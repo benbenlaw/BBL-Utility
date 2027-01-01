@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/sniffer"
+        "recipes": "utility:summoning/sniffer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

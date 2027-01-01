@@ -9,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -23,10 +22,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class ItemCollectorBlock extends SyncableBlock {
 
-    public static final MapCodec<ItemCollectorBlock> CODEC = simpleCodec(ItemCollectorBlock::new);
-
     public @NotNull MapCodec<ItemCollectorBlock> codec() {
-        return CODEC;
+        return MapCodec.unit(this);
     }
 
     public ItemCollectorBlock(Properties properties) {
@@ -48,7 +45,7 @@ public class ItemCollectorBlock extends SyncableBlock {
             BlockEntity entity = level.getBlockEntity(pos);
 
             if (entity instanceof ItemCollectorBlockEntity entity1) {
-                player.openMenu(new SimpleMenuProvider(entity1, entity1.getDisplayName()), pos);
+                player.openMenu(entity1);
             } else {
                 throw new IllegalStateException("Our Container provider is missing!");
             }

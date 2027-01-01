@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/salmon"
+        "recipes": "utility:summoning/salmon"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

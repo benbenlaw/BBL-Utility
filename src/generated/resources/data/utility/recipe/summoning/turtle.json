@@ -1,8 +1,6 @@
 {
   "type": "utility:summoning",
-  "below_block": {
-    "Name": "minecraft:sand"
-  },
+  "below_block": "minecraft:sand",
   "entity": "minecraft:turtle",
   "input": {
     "count": 1,

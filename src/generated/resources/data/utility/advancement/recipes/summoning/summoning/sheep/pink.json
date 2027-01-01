@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/sheep/pink"
+        "recipes": "utility:summoning/sheep/pink"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

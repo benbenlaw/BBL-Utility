@@ -7,7 +7,6 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -21,10 +20,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class RedstoneClockBlock extends SyncableBlock {
 
-    public static final MapCodec<RedstoneClockBlock> CODEC = simpleCodec(RedstoneClockBlock::new);
-
     public @NotNull MapCodec<RedstoneClockBlock> codec() {
-        return CODEC;
+        return MapCodec.unit(this);
     }
 
     public RedstoneClockBlock(Properties properties) {
@@ -36,7 +33,7 @@ public class RedstoneClockBlock extends SyncableBlock {
         if (!level.isClientSide()) {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity instanceof RedstoneClockBlockEntity entity1) {
-                player.openMenu(new SimpleMenuProvider(entity1, entity1.getDisplayName()), pos);
+                player.openMenu(entity1);
             } else {
                 throw new IllegalStateException("Our Container provider is missing!");
             }

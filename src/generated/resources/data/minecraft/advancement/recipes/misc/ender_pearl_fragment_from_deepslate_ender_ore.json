@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:ender_pearl_fragment_from_deepslate_ender_ore"
+        "recipes": "minecraft:ender_pearl_fragment_from_deepslate_ender_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -22,7 +22,7 @@ import java.util.concurrent.CompletableFuture;
 public class UtilityBlockTags extends BlockTagsProvider {
 
     UtilityBlockTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, Utility.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override
@@ -30,13 +30,13 @@ public class UtilityBlockTags extends BlockTagsProvider {
 
         //Ore
         tag(UtilityTags.Blocks.ENDER_PEARL_ORES)
-                .add(UtilityBlocks.ENDER_ORE.get())
-                .add(UtilityBlocks.DEEPSLATE_ENDER_ORE.get())
+                .add(UtilityBlocks.ENDER_ORE.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.DEEPSLATE_ENDER_ORE.get().builtInRegistryHolder().key())
         ;
 
-        tag(Tags.Blocks.ORES)
-                .add(UtilityBlocks.ENDER_ORE.get())
-                .add(UtilityBlocks.DEEPSLATE_ENDER_ORE.get())
+        tag(Tags.BlockItems.ORES.block())
+                .add(UtilityBlocks.ENDER_ORE.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.DEEPSLATE_ENDER_ORE.get().builtInRegistryHolder().key())
         ;
 
         //Doorbell Blocks
@@ -46,46 +46,46 @@ public class UtilityBlockTags extends BlockTagsProvider {
 
         //Hot Blocks
         tag(UtilityTags.Blocks.HOT_BLOCKS)
-                .add(Blocks.MAGMA_BLOCK)
-                .add(Blocks.LAVA)
+                .add(Blocks.MAGMA_BLOCK.builtInRegistryHolder().key())
+                .add(Blocks.LAVA.builtInRegistryHolder().key())
                 .addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.parse("c:storage_blocks/uranium")))
         ;
 
         //Cold Blocks
         tag(UtilityTags.Blocks.COLD_BLOCKS)
-                .add(Blocks.ICE)
-                .add(Blocks.PACKED_ICE)
-                .add(Blocks.BLUE_ICE)
-                .add(Blocks.SNOW)
-                .add(Blocks.SNOW_BLOCK)
-                .add(Blocks.POWDER_SNOW)
+                .add(Blocks.ICE.builtInRegistryHolder().key())
+                .add(Blocks.PACKED_ICE.builtInRegistryHolder().key())
+                .add(Blocks.BLUE_ICE.builtInRegistryHolder().key())
+                .add(Blocks.SNOW.builtInRegistryHolder().key())
+                .add(Blocks.SNOW_BLOCK.builtInRegistryHolder().key())
+                .add(Blocks.POWDER_SNOW.builtInRegistryHolder().key())
         ;
 
         //Sapling Grower
         tag(UtilityTags.Blocks.VALID_FOR_SAPLING_GROWER)
                 .addTag(BlockTags.SAPLINGS)
-                .add(Blocks.RED_MUSHROOM)
-                .add(Blocks.BROWN_MUSHROOM)
+                .add(Blocks.RED_MUSHROOM.builtInRegistryHolder().key())
+                .add(Blocks.BROWN_MUSHROOM.builtInRegistryHolder().key())
         ;
 
         //Pickaxe
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                .add(UtilityBlocks.ENDER_ORE.get())
-                .add(UtilityBlocks.ENDER_ORE.get())
-                .add(UtilityBlocks.CLICKER.get())
-                .add(UtilityBlocks.DEEPSLATE_ENDER_ORE.get())
-                .add(UtilityBlocks.BLOCK_BREAKER.get())
-                .add(UtilityBlocks.BLOCK_PLACER.get())
-                .add(UtilityBlocks.RESOURCE_GENERATOR.get())
-                .add(UtilityBlocks.FLUID_COLLECTOR.get())
-                .add(UtilityBlocks.FLUID_PLACER.get())
-                .add(UtilityBlocks.FLUID_GENERATOR.get())
-                .add(UtilityBlocks.ITEM_COLLECTOR.get())
-                .add(UtilityBlocks.ITEM_REPAIRER.get())
-                .add(UtilityBlocks.REDSTONE_CLOCK.get())
-                .add(UtilityBlocks.SUMMONING_BLOCK.get())
-                .add(UtilityBlocks.COMPACTOR.get())
-                .add(UtilityBlocks.DRYING_TABLE.get())
+                .add(UtilityBlocks.ENDER_ORE.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.ENDER_ORE.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.CLICKER.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.DEEPSLATE_ENDER_ORE.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.BLOCK_BREAKER.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.BLOCK_PLACER.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.RESOURCE_GENERATOR.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.FLUID_COLLECTOR.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.FLUID_PLACER.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.FLUID_GENERATOR.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.ITEM_COLLECTOR.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.ITEM_REPAIRER.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.REDSTONE_CLOCK.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.SUMMONING_BLOCK.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.COMPACTOR.get().builtInRegistryHolder().key())
+                .add(UtilityBlocks.DRYING_TABLE.get().builtInRegistryHolder().key())
         ;
 
 

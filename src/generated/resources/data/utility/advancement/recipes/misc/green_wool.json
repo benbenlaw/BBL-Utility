@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:green_wool"
+        "recipes": "utility:green_wool"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

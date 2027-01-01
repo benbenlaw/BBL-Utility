@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/glow_squid"
+        "recipes": "utility:summoning/glow_squid"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

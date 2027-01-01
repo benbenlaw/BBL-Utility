@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.integration.jei;
 
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import com.benbenlaw.core.util.MouseUtil;
 import com.benbenlaw.utility.Utility;
 import com.benbenlaw.utility.block.UtilityBlocks;
@@ -20,8 +21,7 @@ import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -172,7 +172,7 @@ public class SummoningRecipeCategory implements IRecipeCategory<SummoningRecipe>
 
     @Override
     public void draw(SummoningRecipe recipe, IRecipeSlotsView view, GuiGraphicsExtractor gg, double mouseX, double mouseY) {
-        gg.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, 0, 0, width, height, width, height);
+        gg.blit(GuiPipeline.TEXTURED, TEXTURE, 0, 0, 0, 0, width, height, width, height);
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
@@ -213,19 +213,15 @@ public class SummoningRecipeCategory implements IRecipeCategory<SummoningRecipe>
 
         float scale = Math.min(scaleH, scaleW);
 
-        scale = Mth.clamp(scale, 6.0F, 18.0F);
+        scale = Math.clamp(scale, 6.0F, 18.0F);
 
         float yOffset = (areaH - entH * scale) / 2 / scale;
 
-        int screenMouseX = (int) (mouseX + guiLeft);
-        int screenMouseY = (int) (mouseY + guiTop);
-
-        InventoryScreen.extractEntityInInventoryFollowsMouse(
+        EntityPortraitWidget.extractEntityInInventoryFollowsMouse(
                 gg,
                 x1, y1, x2, y2,
                 (int) scale,
                 yOffset,
-                screenMouseX, screenMouseY,
                 entity
         );
 

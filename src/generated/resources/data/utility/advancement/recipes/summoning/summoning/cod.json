@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/cod"
+        "recipes": "utility:summoning/cod"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

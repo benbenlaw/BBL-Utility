@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/pig/temperate"
+        "recipes": "utility:summoning/pig/temperate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

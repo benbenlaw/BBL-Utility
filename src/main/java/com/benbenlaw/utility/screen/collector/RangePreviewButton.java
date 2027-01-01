@@ -6,7 +6,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -27,7 +27,9 @@ public class RangePreviewButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         boolean hovered = this.isHovered();
         boolean showing = this.isShowing();
 
@@ -35,7 +37,7 @@ public class RangePreviewButton extends Button {
                 ? (hovered ? Utility.identifier("item_collector/range_shown_hover") : Utility.identifier("item_collector/range_shown"))
                 : (hovered ? Utility.identifier("item_collector/range_hidden_hover") : Utility.identifier("item_collector/range_hidden"));
 
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, currentTexture, this.getX(), this.getY(), this.width, this.height);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, currentTexture, this.getX(), this.getY(), this.width, this.height);
 
         if (hovered) {
             Component modeText = Component.translatable(showing

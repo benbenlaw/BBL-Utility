@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/nautilus"
+        "recipes": "utility:summoning/nautilus"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

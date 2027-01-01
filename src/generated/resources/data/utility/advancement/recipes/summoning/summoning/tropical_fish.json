@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/tropical_fish"
+        "recipes": "utility:summoning/tropical_fish"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/frog"
+        "recipes": "utility:summoning/frog"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

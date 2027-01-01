@@ -7,7 +7,6 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -21,10 +20,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class FluidGeneratorBlock extends SyncableBlock {
 
-    public static final MapCodec<FluidGeneratorBlock> CODEC = simpleCodec(FluidGeneratorBlock::new);
-
     public @NotNull MapCodec<FluidGeneratorBlock> codec() {
-        return CODEC;
+        return MapCodec.unit(this);
     }
 
     public FluidGeneratorBlock(Properties properties) {
@@ -39,7 +36,7 @@ public class FluidGeneratorBlock extends SyncableBlock {
                 if (entity1.onPlayerUse(player, hand, hitResult.getDirection())) {
                     return InteractionResult.SUCCESS;
                 }
-                player.openMenu(new SimpleMenuProvider(entity1, entity1.getDisplayName()), pos);
+                player.openMenu(entity1);
             } else {
                 throw new IllegalStateException("Our Container provider is missing!");
             }

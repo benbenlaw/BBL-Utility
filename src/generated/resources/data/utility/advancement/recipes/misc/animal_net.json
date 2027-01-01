@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:animal_net"
+        "recipes": "utility:animal_net"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

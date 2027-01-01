@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:redstone_clock"
+        "recipes": "utility:redstone_clock"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

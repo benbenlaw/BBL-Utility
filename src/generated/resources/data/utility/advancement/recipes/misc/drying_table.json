@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:drying_table"
+        "recipes": "utility:drying_table"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/armadillo"
+        "recipes": "utility:summoning/armadillo"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

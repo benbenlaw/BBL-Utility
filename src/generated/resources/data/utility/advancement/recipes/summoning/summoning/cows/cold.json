@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/cows/cold"
+        "recipes": "utility:summoning/cows/cold"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

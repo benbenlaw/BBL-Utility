@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:leafy_string"
+        "recipes": "utility:leafy_string"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

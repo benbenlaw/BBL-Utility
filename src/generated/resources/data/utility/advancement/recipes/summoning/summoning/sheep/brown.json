@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/sheep/brown"
+        "recipes": "utility:summoning/sheep/brown"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

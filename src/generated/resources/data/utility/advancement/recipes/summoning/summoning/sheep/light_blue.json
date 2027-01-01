@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/sheep/light_blue"
+        "recipes": "utility:summoning/sheep/light_blue"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

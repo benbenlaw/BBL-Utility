@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:resource_generator/andesite"
+        "recipes": "utility:resource_generator/andesite"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

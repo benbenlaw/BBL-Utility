@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.block.entity;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.benbenlaw.core.block.entity.SyncableBlockEntity;
 import com.benbenlaw.core.block.entity.handler.item.SyncableItemHandler;
 import com.benbenlaw.utility.block.UtilityBlockEntities;
@@ -312,5 +313,10 @@ public class CompactorBlockEntity extends SyncableBlockEntity implements MenuPro
     @Override
     public void preRemoveSideEffects(@NotNull BlockPos pos, @NotNull BlockState state) {
         dropInventoryContents(inventory);
+    }
+
+    @Override
+    public void writeClientSideData(@NotNull AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 }

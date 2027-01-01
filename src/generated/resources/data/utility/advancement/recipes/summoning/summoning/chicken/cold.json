@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/chicken/cold"
+        "recipes": "utility:summoning/chicken/cold"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

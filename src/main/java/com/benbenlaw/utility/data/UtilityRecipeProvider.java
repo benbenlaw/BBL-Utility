@@ -11,13 +11,12 @@ import com.benbenlaw.utility.item.UtilityItems;
 import com.benbenlaw.utility.util.BlockTarget;
 import com.benbenlaw.utility.util.TemperatureValues;
 import com.google.common.collect.ImmutableList;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.nbt.CompoundTag;
@@ -25,7 +24,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.animal.TemperatureVariants;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -37,35 +36,17 @@ import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStackTemplate;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
 
 public class UtilityRecipeProvider extends RecipeProvider {
 
     public static final ImmutableList<ItemLike> ENDER_SMELTABLES = ImmutableList.of(UtilityBlocks.ENDER_ORE.get(), UtilityBlocks.DEEPSLATE_ENDER_ORE.get());
 
 
-    public UtilityRecipeProvider(HolderLookup.Provider provider, RecipeOutput output) {
-        super(provider, output);
-    }
-
-    public static class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> provider) {
-            super(packOutput, provider);
-        }
-
-        @Override
-        protected @NotNull RecipeProvider createRecipeProvider(HolderLookup.@NotNull Provider provider, @NotNull RecipeOutput recipeOutput) {
-            return new UtilityRecipeProvider(provider, recipeOutput);
-        }
-
-        @Override
-        public @NotNull String getName() {
-            return Utility.MOD_ID + " Recipes";
-        }
+    public UtilityRecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
@@ -116,7 +97,7 @@ public class UtilityRecipeProvider extends RecipeProvider {
                 .pattern("ABA")
                 .define('A', Tags.Items.INGOTS_IRON)
                 .define('B', Tags.Items.INGOTS_GOLD)
-                .define('C', Tags.Items.PLAYER_WORKSTATIONS_CRAFTING_TABLES)
+                .define('C', Tags.BlockItems.PLAYER_WORKSTATIONS_CRAFTING_TABLES.item())
                 .define('D', Items.PISTON)
                 .group("utility")
                 .unlockedBy("has_item", has(Items.PISTON))
@@ -167,7 +148,7 @@ public class UtilityRecipeProvider extends RecipeProvider {
                 .pattern("ABA")
                 .define('A', Tags.Items.INGOTS_IRON)
                 .define('B', Tags.Items.INGOTS_GOLD)
-                .define('C', Tags.Items.STONES)
+                .define('C', Tags.BlockItems.STONES.item())
                 .group("utility")
                 .unlockedBy("has_item", has(Tags.Items.INGOTS_IRON))
                 .save(output);
@@ -193,7 +174,7 @@ public class UtilityRecipeProvider extends RecipeProvider {
                 .define('A', Tags.Items.INGOTS_IRON)
                 .define('B', Tags.Items.INGOTS_GOLD)
                 .define('C', Items.BUCKET)
-                .define('D', Tags.Items.CHESTS_WOODEN)
+                .define('D', Tags.BlockItems.CHESTS_WOODEN.item())
                 .group("utility")
                 .unlockedBy("has_item", has(Items.BUCKET))
                 .save(output);
@@ -230,7 +211,7 @@ public class UtilityRecipeProvider extends RecipeProvider {
                 .define('A', Tags.Items.INGOTS_IRON)
                 .define('B', Tags.Items.INGOTS_GOLD)
                 .define('C', Items.BUCKET)
-                .define('D', Tags.Items.GLASS_BLOCKS)
+                .define('D', Tags.BlockItems.GLASS_BLOCKS.item())
                 .group("utility")
                 .unlockedBy("has_item", has(Items.BUCKET))
                 .save(output);
@@ -273,7 +254,7 @@ public class UtilityRecipeProvider extends RecipeProvider {
         //Coal
         shapeless(RecipeCategory.MISC, Items.COAL)
                 .requires(UtilityItems.MINI_COAL, 8)
-                .unlockedBy("has_item", has(UtilityItems.MINI_COAL))
+                .unlockedBy("has_item", has(UtilityItems.MINI_COAL.get()))
                 .group("utility")
                 .save(output, String.valueOf(Utility.identifier("coal")));
 
@@ -286,7 +267,7 @@ public class UtilityRecipeProvider extends RecipeProvider {
         //Charcoal
         shapeless(RecipeCategory.MISC, Items.CHARCOAL)
                 .requires(UtilityItems.MINI_CHARCOAL, 8)
-                .unlockedBy("has_item", has(UtilityItems.MINI_CHARCOAL))
+                .unlockedBy("has_item", has(UtilityItems.MINI_CHARCOAL.get()))
                 .group("utility")
                 .save(output, String.valueOf(Utility.identifier("charcoal")));
 
@@ -350,7 +331,7 @@ public class UtilityRecipeProvider extends RecipeProvider {
         //Ender Pearl
         shapeless(RecipeCategory.MISC, Items.ENDER_PEARL)
                 .requires(UtilityItems.ENDER_PEARL_FRAGMENT, 8)
-                .unlockedBy("has_item", has(UtilityItems.ENDER_PEARL_FRAGMENT))
+                .unlockedBy("has_item", has(UtilityItems.ENDER_PEARL_FRAGMENT.get()))
                 .group("utility")
                 .save(output, String.valueOf(Utility.identifier("ender_pearl")));
 
@@ -372,12 +353,12 @@ public class UtilityRecipeProvider extends RecipeProvider {
                 .save(output);
 
         //Green Wool
-        shaped(RecipeCategory.MISC, Items.GREEN_WOOL)
+        shaped(RecipeCategory.MISC, Items.WOOL.green())
                 .pattern("AA")
                 .pattern("AA")
                 .define('A', UtilityItems.LEAFY_STRING)
                 .group("utility")
-                .unlockedBy("has_item", has(UtilityItems.LEAFY_STRING))
+                .unlockedBy("has_item", has(UtilityItems.LEAFY_STRING.get()))
                 .save(output, String.valueOf(Utility.identifier("green_wool")));
 
         //Leafy String
@@ -452,14 +433,14 @@ public class UtilityRecipeProvider extends RecipeProvider {
                 new ItemStackTemplate(Items.CRACKED_STONE_BRICKS), Optional.empty(), Optional.empty()).save(output, "drying/cracked_stone_bricks");
 
         //Paper
-        DryingTableRecipeBuilder.dryingTable(new SizedIngredient(Ingredient.of(UtilityItems.SOAKED_PAPER), 1),
+        DryingTableRecipeBuilder.dryingTable(new SizedIngredient(Ingredient.of(UtilityItems.SOAKED_PAPER.get()), 1),
                 new ItemStackTemplate(Items.PAPER), Optional.empty(), Optional.empty()).save(output, "drying/paper");
 
         //Soaked Paper
         DryingTableRecipeBuilder.dryingTable(new SizedIngredient(Ingredient.of(Items.PAPER), 1),
                 new ItemStackTemplate(UtilityItems.SOAKED_PAPER.get()), Optional.of(new FluidStackTemplate(Fluids.WATER, 1000)), Optional.empty()).save(output, "soaking/soaked_paper");
 
-        DryingTableRecipeBuilder.dryingTable(new SizedIngredient(Ingredient.of(UtilityItems.LOG_SHEET), 1),
+        DryingTableRecipeBuilder.dryingTable(new SizedIngredient(Ingredient.of(UtilityItems.LOG_SHEET.get()), 1),
                 new ItemStackTemplate(UtilityItems.SOAKED_PAPER.get()), Optional.of(new FluidStackTemplate(Fluids.WATER, 100)), Optional.of(100)).save(output, "soaking/soaked_paper_from_log_sheet");
 
         //Mud
@@ -538,31 +519,31 @@ public class UtilityRecipeProvider extends RecipeProvider {
         temperateEntityData.putString("variant", TemperatureVariants.TEMPERATE.toString());
 
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.LEATHER), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.COW, Optional.of(warmEntityData), Optional.of(TemperatureValues.WARM)).save(output, "cows/warm");
+                EntityTypes.COW, Optional.of(warmEntityData), Optional.of(TemperatureValues.WARM)).save(output, "cows/warm");
 
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.LEATHER), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.COW, Optional.of(coldEntityData), Optional.of(TemperatureValues.COLD)).save(output, "cows/cold");
+                EntityTypes.COW, Optional.of(coldEntityData), Optional.of(TemperatureValues.COLD)).save(output, "cows/cold");
 
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.LEATHER), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.COW, Optional.of(temperateEntityData), Optional.of(TemperatureValues.TEMPERATE)).save(output, "cows/temperate");
+                EntityTypes.COW, Optional.of(temperateEntityData), Optional.of(TemperatureValues.TEMPERATE)).save(output, "cows/temperate");
 
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.CHICKEN), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.CHICKEN, Optional.of(warmEntityData), Optional.of(TemperatureValues.WARM)).save(output, "chicken/warm");
+                EntityTypes.CHICKEN, Optional.of(warmEntityData), Optional.of(TemperatureValues.WARM)).save(output, "chicken/warm");
 
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.CHICKEN), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.CHICKEN, Optional.of(coldEntityData), Optional.of(TemperatureValues.COLD)).save(output, "chicken/cold");
+                EntityTypes.CHICKEN, Optional.of(coldEntityData), Optional.of(TemperatureValues.COLD)).save(output, "chicken/cold");
 
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.CHICKEN), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.CHICKEN, Optional.of(temperateEntityData), Optional.of(TemperatureValues.TEMPERATE)).save(output, "chicken/temperate");
+                EntityTypes.CHICKEN, Optional.of(temperateEntityData), Optional.of(TemperatureValues.TEMPERATE)).save(output, "chicken/temperate");
 
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.PORKCHOP), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.PIG, Optional.of(temperateEntityData), Optional.of(TemperatureValues.TEMPERATE)).save(output, "pig/temperate");
+                EntityTypes.PIG, Optional.of(temperateEntityData), Optional.of(TemperatureValues.TEMPERATE)).save(output, "pig/temperate");
 
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.PORKCHOP), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.PIG, Optional.of(warmEntityData), Optional.of(TemperatureValues.WARM)).save(output, "pig/warm");
+                EntityTypes.PIG, Optional.of(warmEntityData), Optional.of(TemperatureValues.WARM)).save(output, "pig/warm");
 
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.PORKCHOP), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.PIG, Optional.of(coldEntityData), Optional.of(TemperatureValues.COLD)).save(output, "pig/cold");
+                EntityTypes.PIG, Optional.of(coldEntityData), Optional.of(TemperatureValues.COLD)).save(output, "pig/cold");
 
         //Sheep
         for (ColorUtils color : ColorUtils.values()) {
@@ -570,135 +551,135 @@ public class UtilityRecipeProvider extends RecipeProvider {
             colorData.putInt("Color", color.getDyeColor().getId());
             Ingredient woolIngredient = Ingredient.of(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace(color.toString().toLowerCase() + "_wool")));
             SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(woolIngredient, 1), new BlockTarget.Tag(BlockTags.DIRT),
-                    EntityType.SHEEP, Optional.of(colorData), Optional.empty()).save(output, "sheep/" + color.toString().toLowerCase());
+                    EntityTypes.SHEEP, Optional.of(colorData), Optional.empty()).save(output, "sheep/" + color.toString().toLowerCase());
         }
 
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(tag(ItemTags.WOOL_CARPETS), 1), new BlockTarget.Tag(BlockTags.SAND),
-                EntityType.CAMEL, Optional.empty(), Optional.empty()).save(output, "camel");
+                EntityTypes.CAMEL, Optional.empty(), Optional.empty()).save(output, "camel");
 
         //Donkey
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.BREAD), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.DONKEY, Optional.empty(), Optional.empty()).save(output, "donkey");
+                EntityTypes.DONKEY, Optional.empty(), Optional.empty()).save(output, "donkey");
 
         //Horse
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.HAY_BLOCK), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.HORSE, Optional.empty(), Optional.empty()).save(output, "horse");
+                EntityTypes.HORSE, Optional.empty(), Optional.empty()).save(output, "horse");
 
         //Mule
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.HAY_BLOCK), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.MULE, Optional.empty(), Optional.empty()).save(output, "mule");
+                EntityTypes.MULE, Optional.empty(), Optional.empty()).save(output, "mule");
 
         //Cat
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(tag(ItemTags.FISHES), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.CAT, Optional.empty(), Optional.empty()).save(output, "cat");
+                EntityTypes.CAT, Optional.empty(), Optional.empty()).save(output, "cat");
 
         //Parrot
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(tag(Tags.Items.SEEDS), 1), new BlockTarget.Tag(BlockTags.LEAVES),
-                EntityType.PARROT, Optional.empty(), Optional.empty()).save(output, "parrot");
+                EntityTypes.PARROT, Optional.empty(), Optional.empty()).save(output, "parrot");
 
         //Wolf
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.BONE), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.WOLF, Optional.empty(), Optional.empty()).save(output, "wolf");
+                EntityTypes.WOLF, Optional.empty(), Optional.empty()).save(output, "wolf");
 
         //Armadillo
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.ARMADILLO_SCUTE), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.ARMADILLO, Optional.empty(), Optional.empty()).save(output, "armadillo");
+                EntityTypes.ARMADILLO, Optional.empty(), Optional.empty()).save(output, "armadillo");
 
         //Bat
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.FIREFLY_BUSH), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.BAT, Optional.empty(), Optional.empty()).save(output, "bat");
+                EntityTypes.BAT, Optional.empty(), Optional.empty()).save(output, "bat");
 
         //Bee
-        SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(tag(Tags.Items.FLOWERS), 1), new BlockTarget.Single(Blocks.BEEHIVE.defaultBlockState()),
-                EntityType.BEE, Optional.empty(), Optional.empty()).save(output, "bee");
+        SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(tag(Tags.BlockItems.FLOWERS.item()), 1), new BlockTarget.Single(Blocks.BEEHIVE.defaultBlockState()),
+                EntityTypes.BEE, Optional.empty(), Optional.empty()).save(output, "bee");
 
         //Fox
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.SWEET_BERRIES), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.FOX, Optional.empty(), Optional.empty()).save(output, "fox");
+                EntityTypes.FOX, Optional.empty(), Optional.empty()).save(output, "fox");
 
         //Goat
-        SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.WHEAT), 1), new BlockTarget.Tag(Tags.Blocks.STONES),
-                EntityType.GOAT, Optional.empty(), Optional.empty()).save(output, "goat");
+        SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.WHEAT), 1), new BlockTarget.Tag(Tags.BlockItems.STONES.block()),
+                EntityTypes.GOAT, Optional.empty(), Optional.empty()).save(output, "goat");
 
         //Llama
-        SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.HAY_BLOCK), 1), new BlockTarget.Tag(Tags.Blocks.STONES),
-                EntityType.LLAMA, Optional.empty(), Optional.empty()).save(output, "llama");
+        SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.HAY_BLOCK), 1), new BlockTarget.Tag(Tags.BlockItems.STONES.block()),
+                EntityTypes.LLAMA, Optional.empty(), Optional.empty()).save(output, "llama");
 
         //Ocelot
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(tag(ItemTags.FISHES), 1), new BlockTarget.Tag(BlockTags.JUNGLE_LOGS),
-                EntityType.OCELOT, Optional.empty(), Optional.empty()).save(output, "ocelot");
+                EntityTypes.OCELOT, Optional.empty(), Optional.empty()).save(output, "ocelot");
 
         //Panda
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.BAMBOO), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.PANDA, Optional.empty(), Optional.empty()).save(output, "panda");
+                EntityTypes.PANDA, Optional.empty(), Optional.empty()).save(output, "panda");
 
         //Polar Bear
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.SALMON), 1), new BlockTarget.Single(Blocks.ICE.defaultBlockState()),
-                EntityType.POLAR_BEAR, Optional.empty(), Optional.empty()).save(output, "polar_bear");
+                EntityTypes.POLAR_BEAR, Optional.empty(), Optional.empty()).save(output, "polar_bear");
 
         //Rabbit
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.CARROT), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.RABBIT, Optional.empty(), Optional.empty()).save(output, "rabbit");
+                EntityTypes.RABBIT, Optional.empty(), Optional.empty()).save(output, "rabbit");
 
         //Axolotl
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.TROPICAL_FISH), 1), new BlockTarget.Single(Blocks.WATER.defaultBlockState()),
-                EntityType.AXOLOTL, Optional.empty(), Optional.empty()).save(output, "axolotl");
+                EntityTypes.AXOLOTL, Optional.empty(), Optional.empty()).save(output, "axolotl");
 
         //Cod
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.BREAD), 1), new BlockTarget.Single(Blocks.WATER.defaultBlockState()),
-                EntityType.COD, Optional.empty(), Optional.empty()).save(output, "cod");
+                EntityTypes.COD, Optional.empty(), Optional.empty()).save(output, "cod");
 
         //Dolphin
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.COD), 1), new BlockTarget.Single(Blocks.WATER.defaultBlockState()),
-                EntityType.DOLPHIN, Optional.empty(), Optional.empty()).save(output, "dolphin");
+                EntityTypes.DOLPHIN, Optional.empty(), Optional.empty()).save(output, "dolphin");
 
         //Frog
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.SLIME_BALL), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.FROG, Optional.empty(), Optional.empty()).save(output, "frog");
+                EntityTypes.FROG, Optional.empty(), Optional.empty()).save(output, "frog");
 
         //Glow Squid
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.GLOW_INK_SAC), 1), new BlockTarget.Single(Blocks.WATER.defaultBlockState()),
-                EntityType.GLOW_SQUID, Optional.empty(), Optional.empty()).save(output, "glow_squid");
+                EntityTypes.GLOW_SQUID, Optional.empty(), Optional.empty()).save(output, "glow_squid");
 
         //Nautilus
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.PRISMARINE_SHARD), 1), new BlockTarget.Single(Blocks.WATER.defaultBlockState()),
-                EntityType.NAUTILUS, Optional.empty(), Optional.empty()).save(output, "nautilus");
+                EntityTypes.NAUTILUS, Optional.empty(), Optional.empty()).save(output, "nautilus");
 
         //Pufferfish
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.SEAGRASS), 1), new BlockTarget.Single(Blocks.WATER.defaultBlockState()),
-                EntityType.PUFFERFISH, Optional.empty(), Optional.empty()).save(output, "pufferfish");
+                EntityTypes.PUFFERFISH, Optional.empty(), Optional.empty()).save(output, "pufferfish");
 
         //Salmon
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.SEAGRASS), 1), new BlockTarget.Single(Blocks.WATER.defaultBlockState()),
-                EntityType.SALMON, Optional.empty(), Optional.empty()).save(output, "salmon");
+                EntityTypes.SALMON, Optional.empty(), Optional.empty()).save(output, "salmon");
 
         //Squid
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.INK_SAC), 1), new BlockTarget.Single(Blocks.WATER.defaultBlockState()),
-                EntityType.SQUID, Optional.empty(), Optional.empty()).save(output, "squid");
+                EntityTypes.SQUID, Optional.empty(), Optional.empty()).save(output, "squid");
 
         //Tadpole
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.SLIME_BALL), 1), new BlockTarget.Single(Blocks.WATER.defaultBlockState()),
-                EntityType.TADPOLE, Optional.empty(), Optional.empty()).save(output, "tadpole");
+                EntityTypes.TADPOLE, Optional.empty(), Optional.empty()).save(output, "tadpole");
 
         //Tropical Fish
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.SEAGRASS), 1), new BlockTarget.Single(Blocks.WATER.defaultBlockState()),
-                EntityType.TROPICAL_FISH, Optional.empty(), Optional.empty()).save(output, "tropical_fish");
+                EntityTypes.TROPICAL_FISH, Optional.empty(), Optional.empty()).save(output, "tropical_fish");
 
         //Turtle
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.TURTLE_SCUTE), 1), new BlockTarget.Single(Blocks.SAND.defaultBlockState()),
-                EntityType.TURTLE, Optional.empty(), Optional.empty()).save(output, "turtle");
+                EntityTypes.TURTLE, Optional.empty(), Optional.empty()).save(output, "turtle");
 
         //Allay
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.DIAMOND_BLOCK), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.ALLAY, Optional.empty(), Optional.empty()).save(output, "allay");
+                EntityTypes.ALLAY, Optional.empty(), Optional.empty()).save(output, "allay");
 
         //Mooshroom
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.MUSHROOM_STEW), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.MOOSHROOM, Optional.empty(), Optional.empty()).save(output, "mooshroom");
+                EntityTypes.MOOSHROOM, Optional.empty(), Optional.empty()).save(output, "mooshroom");
 
         //Sniffer
         SummoningRecipeBuilder.summoningRecipe(new SizedIngredient(Ingredient.of(Items.PITCHER_POD), 1), new BlockTarget.Tag(BlockTags.DIRT),
-                EntityType.SNIFFER, Optional.empty(), Optional.empty()).save(output, "sniffer");
+                EntityTypes.SNIFFER, Optional.empty(), Optional.empty()).save(output, "sniffer");
 
 
     }

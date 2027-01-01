@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:resource_generator/blackstone"
+        "recipes": "utility:resource_generator/blackstone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

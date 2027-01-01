@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
@@ -40,10 +39,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class DryingTableBlock extends SyncableBlock {
 
-    public static final MapCodec<DryingTableBlock> CODEC = simpleCodec(DryingTableBlock::new);
-
     public @NotNull MapCodec<DryingTableBlock> codec() {
-        return CODEC;
+        return MapCodec.unit(this);
     }
 
     public DryingTableBlock(Properties properties) {
@@ -58,7 +55,7 @@ public class DryingTableBlock extends SyncableBlock {
                 if (entity1.onPlayerUse(player, hand)) {
                     return InteractionResult.SUCCESS;
                 }
-                player.openMenu(new SimpleMenuProvider(entity1, entity1.getDisplayName()), pos);
+                player.openMenu(entity1);
             } else {
                 throw new IllegalStateException("Our Container provider is missing!");
             }

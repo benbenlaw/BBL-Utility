@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/chicken/temperate"
+        "recipes": "utility:summoning/chicken/temperate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

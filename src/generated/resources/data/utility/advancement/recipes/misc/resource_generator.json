@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:resource_generator"
+        "recipes": "utility:resource_generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

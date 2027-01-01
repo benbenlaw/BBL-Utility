@@ -1,5 +1,7 @@
 package com.benbenlaw.utility.item.custom;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.benbenlaw.utility.config.UtilityStartUpConfig;
 import com.benbenlaw.utility.item.UtilityDataComponents;
 import com.benbenlaw.utility.util.UtilityTags;
@@ -104,7 +106,7 @@ public class AnimalNetItem extends Item {
                 String entityTypeString = stack.get(UtilityDataComponents.ENTITY_TYPE.get());
                 CompoundTag entityData = stack.get(UtilityDataComponents.ENTITY_DATA.get());
                 assert entityTypeString != null;
-                EntityType<?> entityType = EntityType.byString(entityTypeString).orElse(null);
+                EntityType<?> entityType = BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse(entityTypeString)).orElse(null);
 
                 if (entityType != null) {
                     Entity entity = entityType.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
@@ -146,7 +148,7 @@ public class AnimalNetItem extends Item {
 
             if (stack.get(UtilityDataComponents.ENTITY_TYPE.get()) != null) {
 
-                EntityType<?> entity = EntityType.byString(Objects.requireNonNull(stack.get(UtilityDataComponents.ENTITY_TYPE.get())))
+                EntityType<?> entity = BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.parse(Objects.requireNonNull(stack.get(UtilityDataComponents.ENTITY_TYPE.get()))))
                         .orElse(null);
 
                 String mobName = entity != null ? entity.getDescription().getString() : "tooltip.animal_net.unknown_mob";

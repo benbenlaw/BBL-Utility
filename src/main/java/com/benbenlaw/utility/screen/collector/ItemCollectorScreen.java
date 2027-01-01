@@ -14,10 +14,9 @@ import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPosition
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
@@ -102,31 +101,33 @@ public class ItemCollectorScreen extends AbstractContainerScreen<ItemCollectorMe
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
 
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
         /** Render Progress Arrow - correctly disabled as not sure its really needed*/
 
         //if (menu.isCrafting()) {
-        //    GuiGraphicsExtractor.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESS_ARROW, 24, 16, 0, 0, x + 140, y + 35, menu.getScaledProgress() + 1, 16);
+        //    GuiGraphicsExtractor.blitSprite(GuiPipeline.TEXTURED, PROGRESS_ARROW, 24, 16, 0, 0, x + 140, y + 35, menu.getScaledProgress() + 1, 16);
         //}
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        super.extractRenderState(guiGraphics);
 
-        if (this.leftRightOffset != null) this.leftRightOffset.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        if (this.upDownOffset != null) this.upDownOffset.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        if (this.forwardBackOffset != null) this.forwardBackOffset.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        if (this.widthSize != null) this.widthSize.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        if (this.heightSize != null) this.heightSize.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        if (this.depthSize != null) this.depthSize.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        if (this.leftRightOffset != null) this.leftRightOffset.extractRenderState(guiGraphics);
+        if (this.upDownOffset != null) this.upDownOffset.extractRenderState(guiGraphics);
+        if (this.forwardBackOffset != null) this.forwardBackOffset.extractRenderState(guiGraphics);
+        if (this.widthSize != null) this.widthSize.extractRenderState(guiGraphics);
+        if (this.heightSize != null) this.heightSize.extractRenderState(guiGraphics);
+        if (this.depthSize != null) this.depthSize.extractRenderState(guiGraphics);
 
         if (this.leftRightOffset != null && this.leftRightOffset.isMouseOver(mouseX, mouseY)) {
             renderTooltip(guiGraphics, "tooltip.item_collector.left_right", mouseX, mouseY);
@@ -150,7 +151,7 @@ public class ItemCollectorScreen extends AbstractContainerScreen<ItemCollectorMe
     private void renderTooltip(GuiGraphicsExtractor guiGraphics, String text, int mouseX, int mouseY) {
         List<ClientTooltipComponent> components =
                 Collections.singletonList(ClientTooltipComponent.create(Component.translatable(text).getVisualOrderText()));
-        guiGraphics.tooltip(Minecraft.getInstance().font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+        guiGraphics.tooltip(Minecraft.getInstance().font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
     }
 
     @Override
@@ -238,10 +239,10 @@ public class ItemCollectorScreen extends AbstractContainerScreen<ItemCollectorMe
 
     private int parseSafe(EditBox box, int min, int max) {
         try {
-            return Mth.clamp(Integer.parseInt(box.getValue()), min, max);
+            return Math.clamp(Integer.parseInt(box.getValue()), min, max);
         } catch (NumberFormatException e) {
             // empty, a lone "-" mid-typing, or anything else unparseable
-            return Mth.clamp(0, min, max);
+            return Math.clamp(0, min, max);
         }
     }
 

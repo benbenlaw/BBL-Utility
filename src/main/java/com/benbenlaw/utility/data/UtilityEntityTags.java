@@ -17,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
 public class UtilityEntityTags extends EntityTypeTagsProvider {
 
     public UtilityEntityTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, Utility.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

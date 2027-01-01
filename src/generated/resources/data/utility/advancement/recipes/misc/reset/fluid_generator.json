@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:reset/fluid_generator"
+        "recipes": "utility:reset/fluid_generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

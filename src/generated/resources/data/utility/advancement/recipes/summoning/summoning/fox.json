@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/fox"
+        "recipes": "utility:summoning/fox"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

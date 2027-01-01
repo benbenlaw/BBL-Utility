@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:resource_generator/cobbled_deepslate"
+        "recipes": "utility:resource_generator/cobbled_deepslate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

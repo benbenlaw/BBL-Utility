@@ -1,6 +1,5 @@
 package com.benbenlaw.utility.block;
 
-import com.benbenlaw.casting.item.CastingItems;
 import com.benbenlaw.utility.Utility;
 import com.benbenlaw.utility.block.custom.*;
 import com.benbenlaw.utility.item.UtilityItems;

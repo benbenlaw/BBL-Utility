@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/sheep/lime"
+        "recipes": "utility:summoning/sheep/lime"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

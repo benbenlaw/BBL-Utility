@@ -4,10 +4,10 @@ import com.benbenlaw.utility.block.UtilityBlocks;
 import com.benbenlaw.utility.item.UtilityDataComponents;
 import com.benbenlaw.utility.item.UtilityItems;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.data.loot.LootTableSubProvider;
+
 import net.minecraft.data.loot.packs.VanillaBlockLoot;
-import net.minecraft.world.item.enchantment.Enchantment;
+
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -17,8 +17,8 @@ import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
@@ -27,8 +27,8 @@ public class UtilityLootTableProvider extends VanillaBlockLoot {
 
     private final Set<Block> knownBlocks = new ReferenceOpenHashSet<>();
 
-    public UtilityLootTableProvider(HolderLookup.Provider provider) {
-        super(provider);
+    public UtilityLootTableProvider(LootTableSubProvider.Context context) {
+        super(context);
     }
 
     @Override
@@ -54,15 +54,13 @@ public class UtilityLootTableProvider extends VanillaBlockLoot {
     }
 
     protected void createEnderOreDrops(Block block) {
-        HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-
         LootTable.Builder table = this.createSilkTouchDispatchTable(
                 block,
                 this.applyExplosionDecay(
                         block,
                         LootItem.lootTableItem(UtilityItems.ENDER_PEARL_FRAGMENT.get())
-                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))
-                                .apply(ApplyBonusCount.addUniformBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE))))
+                                .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4)))
+                                .apply(ApplyBonusCount.addUniformBonusCount(this.enchantments.getOrThrow(Enchantments.FORTUNE))))
         );
 
         this.add(block, table);
@@ -71,7 +69,7 @@ public class UtilityLootTableProvider extends VanillaBlockLoot {
     private void dropWithFluidComponent(Block block) {
         this.add(block, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1))
+                        .setRolls(ContextIntProviders.exactly(1))
                         .add(LootItem.lootTableItem(block)
                                 .apply(CopyComponentsFunction.copyComponentsFromBlockEntity(LootContextParams.BLOCK_ENTITY)
                                         .include(UtilityDataComponents.FLUIDS.get())))));
@@ -85,7 +83,7 @@ public class UtilityLootTableProvider extends VanillaBlockLoot {
 
     @NotNull
     @Override
-    protected Iterable<Block> getKnownBlocks() {
+    public Iterable<Block> getKnownBlocks() {
         return knownBlocks;
     }
 }

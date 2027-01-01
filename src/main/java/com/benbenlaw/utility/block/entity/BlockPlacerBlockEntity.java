@@ -1,5 +1,7 @@
 package com.benbenlaw.utility.block.entity;
 
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.benbenlaw.core.block.entity.SyncableBlockEntity;
 import com.benbenlaw.core.block.entity.handler.item.SyncableItemHandler;
 import com.benbenlaw.core.util.FakePlayerUtil;
@@ -81,9 +83,9 @@ public class BlockPlacerBlockEntity extends SyncableBlockEntity implements MenuP
                 }
 
                 Direction facing = getBlockState().getValue(BlockPlacerBlock.FACING);
-                fakePlayer.snapTo(worldPosition.getCenter(), facing.toYRot(), facing.getStepY() * -90f);
+                fakePlayer.snapTo(Vec3.atCenterOf(worldPosition), facing.toYRot(), facing.getStepY() * -90f);
 
-                BlockHitResult rayTrace = new BlockHitResult(worldPosition.getCenter(), facing, worldPosition, false);
+                BlockHitResult rayTrace = new BlockHitResult(Vec3.atCenterOf(worldPosition), facing, worldPosition, false);
                 BlockPlaceContext blockPlaceContext = new BlockPlaceContext(level, fakePlayer, InteractionHand.MAIN_HAND, inventory.getResource(INPUT_SLOT).toStack(), rayTrace);
 
                 if (blockPlaceContext.canPlace()) {
@@ -145,5 +147,10 @@ public class BlockPlacerBlockEntity extends SyncableBlockEntity implements MenuP
     @Override
     public void preRemoveSideEffects(@NotNull BlockPos pos, @NotNull BlockState state) {
         dropInventoryContents(inventory);
+    }
+
+    @Override
+    public void writeClientSideData(@NotNull AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 }

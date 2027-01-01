@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/cows/temperate"
+        "recipes": "utility:summoning/cows/temperate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

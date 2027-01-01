@@ -9,7 +9,7 @@ import org.jetbrains.annotations.NotNull;
 public class UtilityLangProvider extends LanguageProvider {
 
     public UtilityLangProvider(PackOutput output) {
-        super(output, Utility.MOD_ID, "en_us");
+        super(output, "en_us");
     }
 
     @Override

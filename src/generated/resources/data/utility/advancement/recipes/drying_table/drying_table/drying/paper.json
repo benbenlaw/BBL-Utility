@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:drying_table/drying/paper"
+        "recipes": "utility:drying_table/drying/paper"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

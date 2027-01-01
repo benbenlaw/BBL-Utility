@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/mooshroom"
+        "recipes": "utility:summoning/mooshroom"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/goat"
+        "recipes": "utility:summoning/goat"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

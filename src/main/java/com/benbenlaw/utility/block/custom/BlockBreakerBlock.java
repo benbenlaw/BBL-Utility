@@ -8,7 +8,6 @@ import com.benbenlaw.utility.block.entity.BlockBreakerBlockEntity;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -21,10 +20,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class BlockBreakerBlock extends SyncableBlock {
 
-    public static final MapCodec<BlockBreakerBlock> CODEC = simpleCodec(BlockBreakerBlock::new);
-
     public @NotNull MapCodec<BlockBreakerBlock> codec() {
-        return CODEC;
+        return MapCodec.unit(this);
     }
 
     public BlockBreakerBlock(Properties properties) {
@@ -36,7 +33,7 @@ public class BlockBreakerBlock extends SyncableBlock {
         if (!level.isClientSide()) {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity instanceof BlockBreakerBlockEntity entity1) {
-                player.openMenu(new SimpleMenuProvider(entity1, entity1.getDisplayName()), pos);
+                player.openMenu(entity1);
             } else {
                 throw new IllegalStateException("Our Container provider is missing!");
             }

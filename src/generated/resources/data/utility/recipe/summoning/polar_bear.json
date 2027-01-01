@@ -1,8 +1,6 @@
 {
   "type": "utility:summoning",
-  "below_block": {
-    "Name": "minecraft:ice"
-  },
+  "below_block": "minecraft:ice",
   "entity": "minecraft:polar_bear",
   "input": {
     "count": 1,

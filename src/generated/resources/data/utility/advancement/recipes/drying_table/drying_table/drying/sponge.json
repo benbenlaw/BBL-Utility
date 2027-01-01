@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:drying_table/drying/sponge"
+        "recipes": "utility:drying_table/drying/sponge"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

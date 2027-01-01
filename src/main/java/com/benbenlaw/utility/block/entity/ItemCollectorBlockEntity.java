@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.block.entity;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.benbenlaw.core.block.entity.SyncableBlockEntity;
 import com.benbenlaw.core.block.entity.WhitelistBlockEntity;
 import com.benbenlaw.core.block.entity.handler.item.FilterItemHandler;
@@ -10,7 +11,6 @@ import com.benbenlaw.utility.screen.collector.ItemCollectorMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -168,7 +168,7 @@ public class ItemCollectorBlockEntity extends SyncableBlockEntity implements Men
     }
 
     public void setOffsetX(int offsetXPos) {
-        this.leftRightOffset = Mth.clamp(offsetXPos, -MAX_OFFSET, MAX_OFFSET);
+        this.leftRightOffset = Math.clamp(offsetXPos, -MAX_OFFSET, MAX_OFFSET);
         setChanged();
         sync();
     }
@@ -178,7 +178,7 @@ public class ItemCollectorBlockEntity extends SyncableBlockEntity implements Men
     }
 
     public void setOffsetY(int offsetYPos) {
-        this.upDownOffset = Mth.clamp(offsetYPos, -MAX_OFFSET, MAX_OFFSET);
+        this.upDownOffset = Math.clamp(offsetYPos, -MAX_OFFSET, MAX_OFFSET);
         setChanged();
         sync();
     }
@@ -188,7 +188,7 @@ public class ItemCollectorBlockEntity extends SyncableBlockEntity implements Men
     }
 
     public void setOffsetZ(int offsetZPos) {
-        this.forwardBackOffset = Mth.clamp(offsetZPos, -MAX_OFFSET, MAX_OFFSET);
+        this.forwardBackOffset = Math.clamp(offsetZPos, -MAX_OFFSET, MAX_OFFSET);
         setChanged();
         sync();
     }
@@ -198,7 +198,7 @@ public class ItemCollectorBlockEntity extends SyncableBlockEntity implements Men
     }
 
     public void setSizeX(int xSize) {
-        this.width = Mth.clamp(xSize, 1, MAX_SIZE);
+        this.width = Math.clamp(xSize, 1, MAX_SIZE);
         setChanged();
         sync();
     }
@@ -208,7 +208,7 @@ public class ItemCollectorBlockEntity extends SyncableBlockEntity implements Men
     }
 
     public void setSizeY(int ySize) {
-        this.height = Mth.clamp(ySize, 1, MAX_SIZE);
+        this.height = Math.clamp(ySize, 1, MAX_SIZE);
         setChanged();
         sync();
     }
@@ -218,7 +218,7 @@ public class ItemCollectorBlockEntity extends SyncableBlockEntity implements Men
     }
 
     public void setSizeZ(int zSize) {
-        this.depth = Mth.clamp(zSize, 1, MAX_SIZE);
+        this.depth = Math.clamp(zSize, 1, MAX_SIZE);
         setChanged();
         sync();
     }
@@ -284,12 +284,12 @@ public class ItemCollectorBlockEntity extends SyncableBlockEntity implements Men
         filterHandler.deserialize(input.childOrEmpty("filter"));
         maxProgress = input.getIntOr("maxProgress", 20);
         progress = input.getIntOr("progress", 0);
-        leftRightOffset = Mth.clamp(input.getIntOr("leftRightOffset", 0), -MAX_OFFSET, MAX_OFFSET);
-        upDownOffset = Mth.clamp(input.getIntOr("upDownOffset", 0), -MAX_OFFSET, MAX_OFFSET);
-        forwardBackOffset = Mth.clamp(input.getIntOr("forwardBackOffset", 0), -MAX_OFFSET, MAX_OFFSET);
-        width = Mth.clamp(input.getIntOr("width", 1), 1, MAX_SIZE);
-        height = Mth.clamp(input.getIntOr("height", 1), 1, MAX_SIZE);
-        depth = Mth.clamp(input.getIntOr("depth", 1), 1, MAX_SIZE);
+        leftRightOffset = Math.clamp(input.getIntOr("leftRightOffset", 0), -MAX_OFFSET, MAX_OFFSET);
+        upDownOffset = Math.clamp(input.getIntOr("upDownOffset", 0), -MAX_OFFSET, MAX_OFFSET);
+        forwardBackOffset = Math.clamp(input.getIntOr("forwardBackOffset", 0), -MAX_OFFSET, MAX_OFFSET);
+        width = Math.clamp(input.getIntOr("width", 1), 1, MAX_SIZE);
+        height = Math.clamp(input.getIntOr("height", 1), 1, MAX_SIZE);
+        depth = Math.clamp(input.getIntOr("depth", 1), 1, MAX_SIZE);
         whitelist = input.getBooleanOr("whitelist", true);
 
         super.loadAdditional(input);
@@ -310,5 +310,10 @@ public class ItemCollectorBlockEntity extends SyncableBlockEntity implements Men
         this.whitelist = whitelist;
         setChanged();
         sync();
+    }
+
+    @Override
+    public void writeClientSideData(@NotNull AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 }

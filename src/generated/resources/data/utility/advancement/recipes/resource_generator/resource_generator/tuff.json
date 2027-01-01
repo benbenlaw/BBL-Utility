@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:resource_generator/tuff"
+        "recipes": "utility:resource_generator/tuff"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

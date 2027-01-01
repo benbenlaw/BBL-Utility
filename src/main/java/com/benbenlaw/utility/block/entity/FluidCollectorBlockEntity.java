@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.block.entity;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.benbenlaw.core.block.entity.SyncableBlockEntity;
 import com.benbenlaw.core.block.entity.WhitelistBlockEntity;
 import com.benbenlaw.core.block.entity.handler.fluid.FilterFluidHandler;
@@ -28,7 +29,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -95,14 +95,14 @@ public class FluidCollectorBlockEntity extends SyncableBlockEntity implements Me
             if (FluidUtil.getStack(fluidInventory, TANK_SLOT).amount() > fluidInventory.getCapacityAsInt(TANK_SLOT, FluidResource.EMPTY) - 1000) return;
 
             FluidResource current = fluidInventory.getResource(TANK_SLOT);
-            if (!current.isEmpty() && !current.getFluid().isSame(fluidInWorld)) return;
+            if (!current.isEmpty() && current.getFluid() != fluidInWorld) return;
 
             if (!level.getFluidState(targetPos).isEmpty() && filterFluidHandler.matchesFluid(fluidStack, whitelist)) {
                 progress++;
                 if (progress >= maxProgress) {
 
                     Fluid fluid = FluidUtil.getStack(fluidInventory, TANK_SLOT).getFluid();
-                    SoundEvent soundEvent = fluid.getFluidType().getSound(new FluidStack(fluid, 1000), SoundActions.BUCKET_FILL);
+                    SoundEvent soundEvent = fluid.getPickupSound().orElse(null);
                     if (soundEvent == null)
                         soundEvent = SoundEvents.BUCKET_FILL;
                     level.playSound(null, worldPosition, soundEvent, SoundSource.BLOCKS, 0.4f, 1.0f);
@@ -134,7 +134,7 @@ public class FluidCollectorBlockEntity extends SyncableBlockEntity implements Me
     }
 
     public boolean onPlayerUse(Player player, InteractionHand hand) {
-        return FluidUtil.interactWithFluidHandler(player, hand, this.worldPosition, fluidInventory);
+        return FluidUtil.interactWithFluidHandler(player, hand, this.worldPosition, fluidInventory, null);
     }
 
     @Override
@@ -195,5 +195,10 @@ public class FluidCollectorBlockEntity extends SyncableBlockEntity implements Me
         if (component != null) {
             component.applyToHandlers(fluidInventory);
         }
+    }
+
+    @Override
+    public void writeClientSideData(@NotNull AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 }

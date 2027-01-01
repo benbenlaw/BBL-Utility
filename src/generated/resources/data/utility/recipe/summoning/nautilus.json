@@ -1,11 +1,6 @@
 {
   "type": "utility:summoning",
-  "below_block": {
-    "Name": "minecraft:water",
-    "Properties": {
-      "level": "0"
-    }
-  },
+  "below_block": "minecraft:water",
   "entity": "minecraft:nautilus",
   "input": {
     "count": 1,

@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/turtle"
+        "recipes": "utility:summoning/turtle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

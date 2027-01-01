@@ -1,41 +1,37 @@
 package com.benbenlaw.utility.data;
 
 import com.benbenlaw.utility.Utility;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
+import com.benbenlaw.utility.worldgen.UtilityBiomeModifiers;
+import com.benbenlaw.utility.worldgen.UtilityConfiguredFeatures;
+import com.benbenlaw.utility.worldgen.UtilityPlacedFeatures;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-
-import java.util.Collections;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 @EventBusSubscriber(modid = Utility.MOD_ID)
 public class UtilityDataGenerator {
 
     @SubscribeEvent
-    public static void gatherData(GatherDataEvent.Client event) {
-
-        DataGenerator generator = event.getGenerator();
-        PackOutput packOutput = generator.getPackOutput();
-        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
-
-        generator.addProvider(true, new UtilityBlockTags(packOutput, lookupProvider));
-        generator.addProvider(true, new UtilityItemTags(packOutput, lookupProvider));
-        generator.addProvider(true, new UtilityEntityTags(packOutput, lookupProvider));
-        generator.addProvider(true, new UtilityLangProvider(packOutput));
-        generator.addProvider(true, new UtilityDataMapsProvider(packOutput, lookupProvider));
-        generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
-                List.of(new LootTableProvider.SubProviderEntry(UtilityLootTableProvider::new, LootContextParamSets.BLOCK)), lookupProvider));
-        generator.addProvider(true, new UtilityModelProvider(packOutput));
-        generator.addProvider(true, new UtilityRecipeProvider.Runner (packOutput, lookupProvider));
-        generator.addProvider(true, new UtilityWorldGenProvider(packOutput, lookupProvider));
-
-
+    public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {
+        event.gatherFor(Utility.MOD_ID, "minecraft")
+                .add(Registries.FEATURE, UtilityConfiguredFeatures::bootstrap)
+                .add(Registries.PLACED_FEATURE, UtilityPlacedFeatures::bootstrap)
+                .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, UtilityBiomeModifiers::bootstrap)
+                .lootTable(new LootTableProvider.SubProviderEntry(UtilityLootTableProvider::new, LootContextParamSets.BLOCK))
+                .recipe(UtilityRecipeProvider::new);
     }
 
+    @SubscribeEvent
+    public static void gatherData(GatherDataEvent.Client event) {
+        event.addProvider(output -> new UtilityBlockTags(output, event.registries()));
+        event.addProvider(output -> new UtilityItemTags(output, event.registries()));
+        event.addProvider(output -> new UtilityEntityTags(output, event.registries()));
+        event.addProvider(UtilityLangProvider::new);
+        event.addProvider(UtilityModelProvider::new);
+    }
 }

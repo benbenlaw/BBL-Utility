@@ -1,4 +1,4 @@
-// 26.1.2	2026-04-12T11:09:01.6409958	Registries
+// 26.4.1	2027-01-01T14:41:13.5214432	utility-global/Registries for World (utility[1]): [minecraft, utility]
 d86dfc10566730198feb55a3653d61d52e30dd5a data/utility/neoforge/biome_modifier/add_overworld_ender_ore.json
-8a2db035d268b8ddd670cee8c732bfe089e04892 data/utility/worldgen/configured_feature/overworld_ender_ore.json
+8a3b52e10afc50060d6e76fa16400c88b71a26fc data/utility/worldgen/feature/overworld_ender_ore.json
 f6a93d4dcd04adc580977b68a916b796ab4e288b data/utility/worldgen/placed_feature/overworld_ender_ore_placed.json

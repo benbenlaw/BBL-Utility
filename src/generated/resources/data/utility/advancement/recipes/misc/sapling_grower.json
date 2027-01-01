@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:sapling_grower"
+        "recipes": "utility:sapling_grower"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

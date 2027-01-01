@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:resource_generator/stone"
+        "recipes": "utility:resource_generator/stone"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

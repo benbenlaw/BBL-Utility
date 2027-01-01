@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "group": "utility",
   "key": {
     "A": "utility:leafy_string"

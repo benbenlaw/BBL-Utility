@@ -1,6 +1,6 @@
 package com.benbenlaw.utility.block.entity;
 
-import com.benbenlaw.castingtools.utils.ModifierUtils;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.benbenlaw.core.block.entity.SyncableBlockEntity;
 import com.benbenlaw.core.block.entity.WhitelistBlockEntity;
 import com.benbenlaw.core.block.entity.handler.item.FilterItemHandler;
@@ -243,5 +243,10 @@ public class BlockBreakerBlockEntity extends SyncableBlockEntity implements Menu
         this.whitelist = whitelist;
         setChanged();
         sync();
+    }
+
+    @Override
+    public void writeClientSideData(@NotNull AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 }

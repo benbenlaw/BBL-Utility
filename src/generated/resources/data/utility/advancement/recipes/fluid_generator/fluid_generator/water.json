@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:fluid_generator/water"
+        "recipes": "utility:fluid_generator/water"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

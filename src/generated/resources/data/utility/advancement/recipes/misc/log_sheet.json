@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:log_sheet"
+        "recipes": "utility:log_sheet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

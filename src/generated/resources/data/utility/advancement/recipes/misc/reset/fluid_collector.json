@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:reset/fluid_collector"
+        "recipes": "utility:reset/fluid_collector"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/parrot"
+        "recipes": "utility:summoning/parrot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:drying_table/drying/dead_bush"
+        "recipes": "utility:drying_table/drying/dead_bush"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

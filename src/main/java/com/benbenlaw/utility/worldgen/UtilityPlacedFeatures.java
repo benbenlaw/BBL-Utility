@@ -8,7 +8,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.*;
 
 import java.util.List;
@@ -18,9 +18,9 @@ public class UtilityPlacedFeatures {
     public static final ResourceKey<PlacedFeature> OVERWORLD_ENDER_ORE_PLACED_KEY = createKey("overworld_ender_ore_placed");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-        HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
+        HolderGetter<Feature> holdergetter = context.lookup(Registries.FEATURE);
 
-        Holder<ConfiguredFeature<?, ?>> overworldEnderOreConfiguredFeature =
+        Holder<Feature> overworldEnderOreConfiguredFeature =
                 holdergetter.getOrThrow(UtilityConfiguredFeatures.OVERWORLD_ENDER_ORE_KEY);
 
         PlacementUtils.register(context, OVERWORLD_ENDER_ORE_PLACED_KEY, holdergetter.getOrThrow(UtilityConfiguredFeatures.OVERWORLD_ENDER_ORE_KEY),

@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.item.custom;
 
+import net.minecraft.world.level.block.BonemealSource;
 import com.benbenlaw.utility.config.UtilityStartUpConfig;
 import com.benbenlaw.utility.util.UtilityTags;
 import net.minecraft.ChatFormatting;
@@ -59,6 +60,6 @@ public class SaplingGrowerItem extends Item {
     public void doGrow(Level level, BlockPos pos) {
         BlockState blockState = level.getBlockState(pos);
         if (!level.isClientSide() && blockState.getBlock() instanceof BonemealableBlock bonemealableBlock)
-            bonemealableBlock.performBonemeal((ServerLevel) level, level.getRandom(), pos, blockState);
+            bonemealableBlock.performBonemeal((ServerLevel) level, level.getRandom(), pos, blockState, BonemealSource.INTERACTION);
     }
 }

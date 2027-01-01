@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:diamond_horse_armor"
+        "recipes": "utility:diamond_horse_armor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

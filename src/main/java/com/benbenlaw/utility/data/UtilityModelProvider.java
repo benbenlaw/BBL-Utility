@@ -34,7 +34,7 @@ import static net.minecraft.client.data.models.BlockModelGenerators.*;
 public class UtilityModelProvider extends ModelProvider {
 
     public UtilityModelProvider(PackOutput output) {
-        super(output, Utility.MOD_ID);
+        super(output);
     }
 
     @Override

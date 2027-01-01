@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/sheep/orange"
+        "recipes": "utility:summoning/sheep/orange"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

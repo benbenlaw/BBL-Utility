@@ -19,7 +19,7 @@ import java.util.concurrent.CompletableFuture;
 public class UtilityItemTags extends ItemTagsProvider {
 
     public UtilityItemTags(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, Utility.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override
@@ -27,13 +27,13 @@ public class UtilityItemTags extends ItemTagsProvider {
 
         //Ore
         tag(UtilityTags.Items.ENDER_PEARL_ORES)
-                .add(UtilityBlocks.ENDER_ORE.get().asItem())
-                .add(UtilityBlocks.DEEPSLATE_ENDER_ORE.get().asItem())
+                .add(UtilityBlocks.ENDER_ORE.get().asItem().builtInRegistryHolder().key())
+                .add(UtilityBlocks.DEEPSLATE_ENDER_ORE.get().asItem().builtInRegistryHolder().key())
         ;
 
-        tag(Tags.Items.ORES)
-                .add(UtilityBlocks.ENDER_ORE.get().asItem())
-                .add(UtilityBlocks.DEEPSLATE_ENDER_ORE.get().asItem())
+        tag(Tags.BlockItems.ORES.item())
+                .add(UtilityBlocks.ENDER_ORE.get().asItem().builtInRegistryHolder().key())
+                .add(UtilityBlocks.DEEPSLATE_ENDER_ORE.get().asItem().builtInRegistryHolder().key())
         ;
 
         //Doorbell Blocks
@@ -46,41 +46,41 @@ public class UtilityItemTags extends ItemTagsProvider {
 
         //Enchantments
         tag(ItemTags.DURABILITY_ENCHANTABLE)
-                .add(UtilityItems.CROOK.get())
-                .add(UtilityItems.SAPLING_GROWER.get())
-                .add(UtilityItems.ANIMAL_NET.get())
-                .add(UtilityItems.WOODEN_SHEARS.get())
+                .add(UtilityItems.CROOK.get().builtInRegistryHolder().key())
+                .add(UtilityItems.SAPLING_GROWER.get().builtInRegistryHolder().key())
+                .add(UtilityItems.ANIMAL_NET.get().builtInRegistryHolder().key())
+                .add(UtilityItems.WOODEN_SHEARS.get().builtInRegistryHolder().key())
         ;
 
         tag(Tags.Items.ENCHANTABLES)
-                .add(UtilityItems.CROOK.get())
-                .add(UtilityItems.SAPLING_GROWER.get())
-                .add(UtilityItems.ANIMAL_NET.get())
-                .add(UtilityItems.WOODEN_SHEARS.get())
+                .add(UtilityItems.CROOK.get().builtInRegistryHolder().key())
+                .add(UtilityItems.SAPLING_GROWER.get().builtInRegistryHolder().key())
+                .add(UtilityItems.ANIMAL_NET.get().builtInRegistryHolder().key())
+                .add(UtilityItems.WOODEN_SHEARS.get().builtInRegistryHolder().key())
         ;
 
         //Hot Blocks
         tag(UtilityTags.Items.HOT_BLOCKS)
-                .add(Items.MAGMA_BLOCK)
+                .add(Items.MAGMA_BLOCK.builtInRegistryHolder().key())
                 ;
 
         //Cold Blocks
         tag(UtilityTags.Items.COLD_BLOCKS)
-                .add(Items.ICE)
-                .add(Items.PACKED_ICE)
-                .add(Items.BLUE_ICE)
-                .add(Items.SNOW)
+                .add(Items.ICE.builtInRegistryHolder().key())
+                .add(Items.PACKED_ICE.builtInRegistryHolder().key())
+                .add(Items.BLUE_ICE.builtInRegistryHolder().key())
+                .add(Items.SNOW.builtInRegistryHolder().key())
         ;
 
         //Sapling Grower
         tag(UtilityTags.Items.VALID_FOR_SAPLING_GROWER)
                 .addTag(ItemTags.SAPLINGS)
-                .add(Items.RED_MUSHROOM)
-                .add(Items.BROWN_MUSHROOM)
+                .add(Items.RED_MUSHROOM.builtInRegistryHolder().key())
+                .add(Items.BROWN_MUSHROOM.builtInRegistryHolder().key())
         ;
 
-        tag(Tags.Items.TOOLS_SHEAR).add(UtilityItems.WOODEN_SHEARS.get());
-        tag(Tags.Items.STRINGS).add(UtilityItems.LEAFY_STRING.get());
+        tag(Tags.Items.TOOLS_SHEAR).add(UtilityItems.WOODEN_SHEARS.get().builtInRegistryHolder().key());
+        tag(Tags.Items.STRINGS).add(UtilityItems.LEAFY_STRING.get().builtInRegistryHolder().key());
 
     }
 

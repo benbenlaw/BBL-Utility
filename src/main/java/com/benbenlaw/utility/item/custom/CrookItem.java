@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.item.custom;
 
+import net.minecraft.core.registries.Registries;
 import com.benbenlaw.core.item.CoreItemUtils;
 import com.benbenlaw.utility.config.UtilityStartUpConfig;
 import net.minecraft.ChatFormatting;
@@ -8,7 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -56,8 +56,8 @@ public class CrookItem extends Item {
         return super.mineBlock(stack, level, state, pos, entity);
     }
 
-    public static Tool createToolProperties() {
-        HolderGetter<Block> registrationLookup = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
+    public static Tool createToolProperties(HolderGetter.Provider context) {
+        HolderGetter<Block> registrationLookup = context.lookupOrThrow(Registries.BLOCK);
         return new Tool(List.of(Tool.Rule.overrideSpeed(registrationLookup.getOrThrow(BlockTags.LEAVES), 15.0F), Tool.Rule.overrideSpeed(HolderSet.direct(new Holder[]{Blocks.VINE.builtInRegistryHolder(), Blocks.GLOW_LICHEN.builtInRegistryHolder()}), 2.0F)), 1.0F, 1, true);
     }
 }

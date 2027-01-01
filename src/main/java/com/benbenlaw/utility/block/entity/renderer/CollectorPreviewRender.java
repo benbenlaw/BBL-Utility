@@ -2,11 +2,11 @@ package com.benbenlaw.utility.block.entity.renderer;
 
 import com.benbenlaw.utility.block.entity.ItemCollectorBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.ShapeRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
@@ -26,7 +26,7 @@ public class CollectorPreviewRender implements CustomBlockOutlineRenderer {
     }
 
     @Override
-    public boolean render(BlockOutlineRenderState renderState, MultiBufferSource.BufferSource buffer, PoseStack poseStack, boolean translucentPass, LevelRenderState levelRenderState) {
+    public boolean render(BlockOutlineRenderState renderState, SubmitNodeCollector collector, PoseStack poseStack, LevelRenderState levelRenderState) {
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || ClientRenderState.get() == null) return false;
@@ -34,11 +34,9 @@ public class CollectorPreviewRender implements CustomBlockOutlineRenderer {
         BlockPos pos = ClientRenderState.get();
         BlockEntity be = mc.level.getBlockEntity(pos);
 
-        if (!(be instanceof ItemCollectorBlockEntity collector)) return false;
+        if (!(be instanceof ItemCollectorBlockEntity itemCollector)) return false;
 
-        AABB box = collector.createArea();
-
-        VertexConsumer lineBuilder = buffer.getBuffer(RenderTypes.lines());
+        AABB box = itemCollector.createArea();
 
         double camX = camera.position().x;
         double camY = camera.position().y;
@@ -46,14 +44,8 @@ public class CollectorPreviewRender implements CustomBlockOutlineRenderer {
 
         AABB shifted = box.move(-camX, -camY, -camZ);
 
-        ShapeRenderer.renderShape(
-                poseStack,
-                lineBuilder,
-                Shapes.create(shifted),
-                0, 1, 0,
-                ARGB.colorFromFloat(0.4F, 0, 1, 0),
-                2F
-        );
+        collector.submitShapeOutline(poseStack, Shapes.create(shifted), RenderTypes.lines(),
+                ARGB.colorFromFloat(0.4F, 0, 1, 0), 2F, false);
 
         return false;
     }

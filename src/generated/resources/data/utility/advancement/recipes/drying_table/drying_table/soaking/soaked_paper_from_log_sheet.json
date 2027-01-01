@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:drying_table/soaking/soaked_paper_from_log_sheet"
+        "recipes": "utility:drying_table/soaking/soaked_paper_from_log_sheet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/pufferfish"
+        "recipes": "utility:summoning/pufferfish"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

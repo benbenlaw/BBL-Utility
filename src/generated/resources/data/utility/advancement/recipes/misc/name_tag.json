@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:name_tag"
+        "recipes": "utility:name_tag"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

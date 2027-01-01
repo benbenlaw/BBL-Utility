@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/wolf"
+        "recipes": "utility:summoning/wolf"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

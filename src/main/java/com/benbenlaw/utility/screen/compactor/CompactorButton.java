@@ -11,7 +11,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
@@ -40,13 +40,15 @@ public class CompactorButton extends Button {
         super.setOverrideRenderHighlightedSprite(overrideRenderHighlightedSprite);
     }
 
-    protected void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         boolean hovered = this.isHovered();
         Identifier currentTexture = this.is3x3
                 ? (hovered ? Utility.identifier("compactor/compactor3x3_hover") : Utility.identifier("compactor/compactor3x3"))
                 : (hovered ? Utility.identifier("compactor/compactor2x2_hover") : Utility.identifier("compactor/compactor2x2"));
 
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, currentTexture, this.getX(), this.getY(), this.width, this.height);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, currentTexture, this.getX(), this.getY(), this.width, this.height);
 
         if (isHovered) {
             Component modeText = Component.translatable(this.is3x3

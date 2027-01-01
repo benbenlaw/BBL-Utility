@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:item_repairer"
+        "recipes": "utility:item_repairer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

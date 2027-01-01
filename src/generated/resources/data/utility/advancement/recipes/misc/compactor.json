@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:compactor"
+        "recipes": "utility:compactor"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

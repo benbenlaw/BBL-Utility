@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/mule"
+        "recipes": "utility:summoning/mule"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

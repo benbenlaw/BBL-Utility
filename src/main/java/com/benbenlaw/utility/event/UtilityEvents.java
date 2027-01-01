@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.event;
 
+import net.minecraft.world.item.component.SwingAnimation;
 import com.benbenlaw.utility.Utility;
 import com.benbenlaw.utility.block.UtilityBlockEntities;
 import com.benbenlaw.utility.block.entity.CompactorBlockEntity;
@@ -187,7 +188,7 @@ public class UtilityEvents {
             if (!level.isClientSide()) {
                 if (state.is(UtilityTags.Blocks.DOORBELL_BLOCKS)) {
                     level.playSound(null, event.getPos(), UtilitySounds.DOORBELL.get(), SoundSource.BLOCKS, 0.25F, 1.0F);
-                    event.getEntity().swing(InteractionHand.MAIN_HAND, true);
+                    event.getEntity().swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
 
                 }
             }

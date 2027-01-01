@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:drying_table/soaking/mud"
+        "recipes": "utility:drying_table/soaking/mud"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

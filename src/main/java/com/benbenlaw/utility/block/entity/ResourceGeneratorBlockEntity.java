@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.block.entity;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.benbenlaw.core.block.entity.SyncableBlockEntity;
 import com.benbenlaw.core.block.entity.handler.fluid.SyncableFluidHandler;
 import com.benbenlaw.core.block.entity.handler.item.SyncableItemHandler;
@@ -158,18 +159,18 @@ public class ResourceGeneratorBlockEntity extends SyncableBlockEntity implements
 
                     if (recipe.consumeLeft()) {
 
-                        if (recipe.leftFluid().is(leftTank.getFluidType())) {
+                        if (recipe.leftFluid().is(leftTank.getFluid())) {
                             fluidInventory.extract(LEFT_TANK_SLOT, leftTank, recipe.leftFluid().amount(), tx);
-                        } else if (recipe.leftFluid().is(rightTank.getFluidType())) {
+                        } else if (recipe.leftFluid().is(rightTank.getFluid())) {
                             fluidInventory.extract(RIGHT_TANK_SLOT, rightTank, recipe.leftFluid().amount(), tx);
                         }
                     }
                     if (recipe.consumeRight()) {
 
-                        if (recipe.rightFluid().is(rightTank.getFluidType())) {
+                        if (recipe.rightFluid().is(rightTank.getFluid())) {
                             fluidInventory.extract(RIGHT_TANK_SLOT, rightTank, recipe.rightFluid().amount(), tx);
 
-                        } else if (recipe.rightFluid().is(leftTank.getFluidType())) {
+                        } else if (recipe.rightFluid().is(leftTank.getFluid())) {
                             fluidInventory.extract(LEFT_TANK_SLOT, leftTank, recipe.rightFluid().amount(), tx);
                         }
                     }
@@ -204,7 +205,7 @@ public class ResourceGeneratorBlockEntity extends SyncableBlockEntity implements
     }
 
     public boolean onPlayerUse(Player player, InteractionHand hand, Direction direction) {
-        return FluidUtil.interactWithFluidHandler(player, hand, this.worldPosition, fluidInventory);
+        return FluidUtil.interactWithFluidHandler(player, hand, this.worldPosition, fluidInventory, null);
     }
 
     public ItemStacksResourceHandler getItemHandler() {
@@ -266,5 +267,10 @@ public class ResourceGeneratorBlockEntity extends SyncableBlockEntity implements
         if (component != null) {
             component.applyToHandlers(fluidInventory);
         }
+    }
+
+    @Override
+    public void writeClientSideData(@NotNull AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 }

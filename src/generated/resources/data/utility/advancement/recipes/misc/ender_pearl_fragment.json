@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:ender_pearl_fragment"
+        "recipes": "utility:ender_pearl_fragment"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

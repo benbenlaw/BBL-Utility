@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/tadpole"
+        "recipes": "utility:summoning/tadpole"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

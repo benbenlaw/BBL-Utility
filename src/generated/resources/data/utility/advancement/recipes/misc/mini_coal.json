@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:mini_coal"
+        "recipes": "utility:mini_coal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

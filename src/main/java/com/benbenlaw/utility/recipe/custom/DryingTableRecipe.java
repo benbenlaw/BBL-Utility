@@ -84,7 +84,7 @@ public record DryingTableRecipe(SizedIngredient input, ItemStackTemplate output,
         if (stack.isEmpty()) return false;
 
         if (fluid.isPresent()) {
-            if (fluid.get().is(recipeInput.getFluid().getFluidType()) && recipeInput.getFluid().getAmount() >= fluid.get().amount()) {
+            if (fluid.get().is(recipeInput.getFluid().getFluid()) && recipeInput.getFluid().getAmount() >= fluid.get().amount()) {
                 return input.test(stack);
             } else {
                 return false;

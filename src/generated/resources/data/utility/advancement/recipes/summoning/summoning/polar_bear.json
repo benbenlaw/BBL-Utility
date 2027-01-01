@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/polar_bear"
+        "recipes": "utility:summoning/polar_bear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:fluid_generator/lava"
+        "recipes": "utility:fluid_generator/lava"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

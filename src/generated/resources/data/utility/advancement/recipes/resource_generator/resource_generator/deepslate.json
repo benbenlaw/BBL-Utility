@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:resource_generator/deepslate"
+        "recipes": "utility:resource_generator/deepslate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

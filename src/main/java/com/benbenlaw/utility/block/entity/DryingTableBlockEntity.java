@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.block.entity;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.benbenlaw.core.block.entity.SyncableBlockEntity;
 import com.benbenlaw.core.block.entity.handler.fluid.SyncableFluidHandler;
 import com.benbenlaw.core.block.entity.handler.item.SyncableItemHandler;
@@ -142,7 +143,7 @@ public class DryingTableBlockEntity extends SyncableBlockEntity implements MenuP
         FluidStack actual = FluidUtil.getStack(fluidInventory, 0);
 
         var requiredFluid = recipe.fluid().get();
-        return requiredFluid.is(actual.getFluidType()) && actual.getAmount() >= requiredFluid.amount();
+        return requiredFluid.is(actual.getFluid()) && actual.getAmount() >= requiredFluid.amount();
     }
 
     private void craftItem() {
@@ -168,7 +169,7 @@ public class DryingTableBlockEntity extends SyncableBlockEntity implements MenuP
 
             assert level != null;
             if (recipe.fluid().isPresent()) {
-                level.playSound(null, worldPosition, SoundEvents.MUD_PLACE, SoundSource.BLOCKS, 0.4f, 1.0f);
+                level.playSound(null, worldPosition, SoundEvents.MUD.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 0.4f, 1.0f);
             } else {
                 level.playSound(null, worldPosition, SoundEvents.DRY_GRASS, SoundSource.BLOCKS, 0.4f, 1.0f);
             }
@@ -210,7 +211,7 @@ public class DryingTableBlockEntity extends SyncableBlockEntity implements MenuP
     }
 
     public boolean onPlayerUse(Player player, InteractionHand hand) {
-        return FluidUtil.interactWithFluidHandler(player, hand, this.worldPosition, fluidInventory);
+        return FluidUtil.interactWithFluidHandler(player, hand, this.worldPosition, fluidInventory, null);
     }
 
     @Override
@@ -268,5 +269,10 @@ public class DryingTableBlockEntity extends SyncableBlockEntity implements MenuP
         if (component != null) {
             component.applyToHandlers(fluidInventory);
         }
+    }
+
+    @Override
+    public void writeClientSideData(@NotNull AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 }

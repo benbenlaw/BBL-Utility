@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:resource_generator/obsidian"
+        "recipes": "utility:resource_generator/obsidian"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

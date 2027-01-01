@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:drying_table/drying/cracked_stone_bricks"
+        "recipes": "utility:drying_table/drying/cracked_stone_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

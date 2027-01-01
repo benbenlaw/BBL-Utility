@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/donkey"
+        "recipes": "utility:summoning/donkey"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

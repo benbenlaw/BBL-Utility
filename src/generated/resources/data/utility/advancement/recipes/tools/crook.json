@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:crook"
+        "recipes": "utility:crook"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

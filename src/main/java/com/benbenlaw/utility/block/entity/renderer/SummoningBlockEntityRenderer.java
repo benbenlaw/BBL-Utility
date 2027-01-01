@@ -77,7 +77,7 @@ public class SummoningBlockEntityRenderer implements BlockEntityRenderer<@NotNul
             default -> 0f;
         };
 
-        poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
+        poseStack.rotate(Axis.YP.rotationDegrees(yaw));
 
         EntityType<?> type = state.renderEntity;
 

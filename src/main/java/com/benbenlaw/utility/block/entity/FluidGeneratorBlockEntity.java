@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.block.entity;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.benbenlaw.core.block.entity.SyncableBlockEntity;
 import com.benbenlaw.core.block.entity.handler.fluid.SyncableFluidHandler;
 import com.benbenlaw.core.block.entity.handler.item.SyncableItemHandler;
@@ -124,7 +125,7 @@ public class FluidGeneratorBlockEntity extends SyncableBlockEntity implements Me
 
     private boolean hasEnoughSpace(FluidStack stack) {
         FluidResource current = fluidInventory.getResource(TANK_SLOT);
-        return current.isEmpty() || (current.getFluid().isSame(stack.getFluid()) && fluidInventory.getAmountAsInt(TANK_SLOT) <= fluidInventory.getCapacityAsInt(TANK_SLOT, FluidResource.EMPTY) - stack.getAmount());
+        return current.isEmpty() || (current.getFluid() == stack.getFluid() && fluidInventory.getAmountAsInt(TANK_SLOT) <= fluidInventory.getCapacityAsInt(TANK_SLOT, FluidResource.EMPTY) - stack.getAmount());
     }
 
     private void craftItem() {
@@ -163,7 +164,7 @@ public class FluidGeneratorBlockEntity extends SyncableBlockEntity implements Me
     }
 
     public boolean onPlayerUse(Player player, InteractionHand hand, Direction direction) {
-        return FluidUtil.interactWithFluidHandler(player, hand, this.worldPosition, fluidInventory);
+        return FluidUtil.interactWithFluidHandler(player, hand, this.worldPosition, fluidInventory, null);
     }
 
     public ItemStacksResourceHandler getItemHandler() {
@@ -225,5 +226,10 @@ public class FluidGeneratorBlockEntity extends SyncableBlockEntity implements Me
         if (component != null) {
             component.applyToHandlers(fluidInventory);
         }
+    }
+
+    @Override
+    public void writeClientSideData(@NotNull AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 }

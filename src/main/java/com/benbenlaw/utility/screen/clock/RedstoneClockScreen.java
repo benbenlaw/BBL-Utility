@@ -13,7 +13,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPosition
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -69,26 +69,28 @@ public class RedstoneClockScreen extends AbstractContainerScreen<RedstoneClockMe
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
 
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
         if (menu.isCrafting()) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESS_ARROW, 24, 16, 0, 0, x + 76, y + 34, menu.getScaledProgress() + 1, 16);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, PROGRESS_ARROW, 24, 16, 0, 0, x + 76, y + 34, menu.getScaledProgress() + 1, 16);
         }
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        super.extractRenderState(guiGraphics);
 
-        if (this.maxProgressBox != null) this.maxProgressBox.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        if (this.onTime != null) this.onTime.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        if (this.signalStrength != null) this.signalStrength.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        if (this.maxProgressBox != null) this.maxProgressBox.extractRenderState(guiGraphics);
+        if (this.onTime != null) this.onTime.extractRenderState(guiGraphics);
+        if (this.signalStrength != null) this.signalStrength.extractRenderState(guiGraphics);
 
         if (this.maxProgressBox != null && this.maxProgressBox.isMouseOver(mouseX, mouseY)) {
             renderTooltip(guiGraphics, "tooltip.redstone_clock.max_progress", mouseX, mouseY);
@@ -107,7 +109,7 @@ public class RedstoneClockScreen extends AbstractContainerScreen<RedstoneClockMe
     private void renderTooltip(GuiGraphicsExtractor GuiGraphicsExtractor, String text, int mouseX, int mouseY) {
         List<ClientTooltipComponent> components =
                 Collections.singletonList(ClientTooltipComponent.create(Component.translatable(text).getVisualOrderText()));
-        GuiGraphicsExtractor.tooltip(Minecraft.getInstance().font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null);
+        GuiGraphicsExtractor.tooltip(Minecraft.getInstance().font, components, mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
     }
 
     @Override

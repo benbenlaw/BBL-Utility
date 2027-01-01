@@ -2,7 +2,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning/dolphin"
+        "recipes": "utility:summoning/dolphin"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

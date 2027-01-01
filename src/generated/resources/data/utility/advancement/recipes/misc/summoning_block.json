@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:summoning_block"
+        "recipes": "utility:summoning_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,5 @@
 package com.benbenlaw.utility.block.custom;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,12 +29,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class EnderOreBlock extends Block {
 
-    public static final MapCodec<EnderOreBlock> CODEC = simpleCodec(EnderOreBlock::new);
     public static final BooleanProperty LIT;
-
-    public @NotNull MapCodec<EnderOreBlock> codec() {
-        return CODEC;
-    }
 
     public EnderOreBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -84,8 +78,8 @@ public class EnderOreBlock extends Block {
 
     }
 
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack stack, boolean dropExperience) {
-        super.spawnAfterBreak(state, level, pos, stack, dropExperience);
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack stack, boolean dropExperience, @Nullable Entity breaker) {
+        super.spawnAfterBreak(state, level, pos, stack, dropExperience, breaker);
     }
 
     public int getExpDrop(BlockState state, LevelAccessor level, BlockPos pos, @Nullable BlockEntity blockEntity, @Nullable Entity breaker, ItemStack tool) {

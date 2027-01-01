@@ -79,7 +79,7 @@ public class DryingTableBlockEntityRenderer implements BlockEntityRenderer<@NotN
             poseStack.translate(0.5f, fillRatio - 0.2f, 0.5f);
         }
         poseStack.scale(0.5f, 0.5f, 0.5f);
-        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.rotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(renderState.rotation));
         renderState.itemStackRenderState.submit(poseStack, submitNodeCollector, renderState.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();
 

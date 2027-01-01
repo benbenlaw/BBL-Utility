@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "utility:reset/fluid_placer"
+        "recipes": "utility:reset/fluid_placer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

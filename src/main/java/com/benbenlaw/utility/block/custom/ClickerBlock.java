@@ -7,7 +7,6 @@ import com.benbenlaw.utility.block.entity.CompactorBlockEntity;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -20,10 +19,8 @@ import org.jetbrains.annotations.Nullable;
 
 public class ClickerBlock extends SyncableBlock {
 
-    public static final MapCodec<ClickerBlock> CODEC = simpleCodec(ClickerBlock::new);
-
     public @NotNull MapCodec<ClickerBlock> codec() {
-        return CODEC;
+        return MapCodec.unit(this);
     }
 
     public ClickerBlock(Properties properties) {
@@ -35,7 +32,7 @@ public class ClickerBlock extends SyncableBlock {
         if (!level.isClientSide()) {
             BlockEntity entity = level.getBlockEntity(pos);
             if (entity instanceof ClickerBlockEntity entity1) {
-                player.openMenu(new SimpleMenuProvider(entity1, entity1.getDisplayName()), pos);
+                player.openMenu(entity1);
             } else {
                 throw new IllegalStateException("Our Container provider is missing!");
             }

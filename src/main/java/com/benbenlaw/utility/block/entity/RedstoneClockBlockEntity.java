@@ -1,5 +1,6 @@
 package com.benbenlaw.utility.block.entity;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import com.benbenlaw.core.block.entity.SyncableBlockEntity;
 import com.benbenlaw.utility.block.UtilityBlockEntities;
 import com.benbenlaw.utility.block.custom.RedstoneClockBlock;
@@ -154,5 +155,10 @@ public class RedstoneClockBlockEntity extends SyncableBlockEntity implements Men
         emittingRedstoneSignal = input.getBooleanOr("emittingRedstoneSignal", false);
 
         super.loadAdditional(input);
+    }
+
+    @Override
+    public void writeClientSideData(@NotNull AbstractContainerMenu menu, @NotNull RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 }
